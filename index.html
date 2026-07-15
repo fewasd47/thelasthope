@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Hope — 900M+ Bounty Crew</title>
+<meta name="description" content="The Last Hope: a Roblox crew led by Captain Fewasd47, with fun events, community activities, and content beyond Blox Fruits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --abyss:#050B13;
+    --deep:#0A1A28;
+    --deep2:#0D2233;
+    --panel:#122A3D;
+    --panel-line: rgba(232,223,197,0.08);
+    --gold:#C9A24B;
+    --gold-bright:#EFCB7E;
+    --wanted-red:#A8342A;
+    --wanted-red-bright:#C7473A;
+    --foam:#59B3A4;
+    --foam-dim: rgba(89,179,164,0.35);
+    --parchment:#EFE6CC;
+    --parchment-dim:#C9BE9E;
+    --ink:#1B140B;
+    --shadow: 0 20px 60px rgba(0,0,0,0.5);
+    --display: 'Rye', cursive;
+    --eyebrow: 'Cinzel', serif;
+    --body: 'Inter', sans-serif;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--deep);
+    color:var(--parchment);
+    font-family:var(--body);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+    text-rendering:optimizeSpeed;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  ul{list-style:none;}
+
+  .eyebrow{
+    font-family:var(--eyebrow);
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    font-weight:600;
+    color:var(--foam);
+  }
+
+  h1,h2,h3{
+    font-family:var(--display);
+    font-weight:400;
+    letter-spacing:0.02em;
+    color:var(--gold-bright);
+    line-height:1.08;
+  }
+
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:0 clamp(20px, 5vw, 56px);
+  }
+
+  /* ---------- Background ocean texture ---------- */
+  .ocean-bg{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(89,179,164,0.10), transparent 60%),
+      linear-gradient(180deg, var(--abyss) 0%, var(--deep) 35%, var(--deep2) 70%, var(--abyss) 100%);
+  }
+  .grain{
+    position:fixed; inset:0; z-index:-1; opacity:0.04; pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @media (max-width:760px){
+    .grain{ display:none; } /* skip on mobile: pure cost, invisible benefit on small screens */
+  }
+
+  #bubbles{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict;}
+  .bubble{
+    position:absolute;
+    bottom:-40px;
+    border-radius:50%;
+    border:1px solid rgba(89,179,164,0.25);
+    background:radial-gradient(circle at 35% 30%, rgba(89,179,164,0.12), transparent 70%);
+    animation:rise linear infinite;
+    will-change:transform;
+  }
+  @keyframes rise{
+    to{ transform:translateY(-115vh); }
+  }
+  @media (prefers-reduced-motion: reduce){ .bubble{animation:none; display:none;} }
+
+  /* ---------- Fathom gauge ---------- */
+  .fathom-gauge{
+    position:fixed;
+    right:22px;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:40;
+    width:34px;
+    height:280px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0;
+  }
+  .fathom-track{
+    position:relative;
+    width:2px;
+    height:100%;
+    background:linear-gradient(180deg, var(--foam-dim), rgba(255,255,255,0.05));
+  }
+  .fathom-fill{
+    position:absolute;
+    top:0; left:50%;
+    transform:translateX(-50%);
+    width:2px;
+    height:0%;
+    background:var(--foam);
+    box-shadow:0 0 8px var(--foam);
+    transition:height 0.1s linear;
+  }
+  .fathom-marker{
+    position:absolute;
+    top:0%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:10px;height:10px;
+    border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:0 0 10px var(--gold);
+    transition:top 0.1s linear;
+  }
+  .fathom-label{
+    font-family:var(--eyebrow);
+    font-size:0.6rem;
+    letter-spacing:0.15em;
+    color:var(--parchment-dim);
+    writing-mode:vertical-rl;
+    margin-top:10px;
+  }
+  @media (max-width:1024px){ .fathom-gauge{display:none;} }
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    background:linear-gradient(180deg, rgba(5,11,19,0.92), rgba(5,11,19,0.55) 80%, transparent);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid transparent;
+    transition:border-color 0.25s ease, background 0.25s ease;
+  }
+  header.scrolled{
+    border-bottom:1px solid var(--panel-line);
+    background:rgba(5,11,19,0.88);
+  }
+  nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px clamp(20px,5vw,56px);
+    max-width:1180px;
+    margin:0 auto;
+    gap:12px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--display);
+    font-size:1.25rem;
+    color:var(--gold-bright);
+    letter-spacing:0.02em;
+    white-space:nowrap;
+  }
+  .brand .mark{
+    width:30px;height:30px;
+    display:block;
+    flex-shrink:0;
+  }
+  .nav-links{
+    display:flex;
+    gap:32px;
+    align-items:center;
+  }
+  .nav-links a{
+    font-family:var(--eyebrow);
+    font-size:0.72rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--parchment-dim);
+    transition:color 0.2s ease;
+  }
+  .nav-links a:hover{color:var(--foam);}
+
+  .nav-toggle{
+    display:none;
+    width:38px;height:38px;
+    border:1px solid var(--panel-line);
+    border-radius:3px;
+    background:rgba(255,255,255,0.03);
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .nav-toggle span,
+  .nav-toggle span::before,
+  .nav-toggle span::after{
+    content:'';
+    display:block;
+    width:18px;height:2px;
+    background:var(--gold-bright);
+    position:relative;
+    transition:transform 0.2s ease, opacity 0.2s ease;
+  }
+  .nav-toggle span::before{ position:absolute; top:-6px; }
+  .nav-toggle span::after{ position:absolute; top:6px; }
+  .nav-toggle.open span{ background:transparent; }
+  .nav-toggle.open span::before{ top:0; transform:rotate(45deg); background:var(--gold-bright); }
+  .nav-toggle.open span::after{ top:0; transform:rotate(-45deg); background:var(--gold-bright); }
+
+  @media (max-width:760px){
+    .nav-links{
+      position:fixed;
+      top:64px; left:0; right:0;
+      flex-direction:column;
+      align-items:flex-start;
+      gap:0;
+      background:rgba(5,11,19,0.97);
+      border-bottom:1px solid var(--panel-line);
+      max-height:0;
+      overflow:hidden;
+      transition:max-height 0.25s ease;
+    }
+    .nav-links.open{ max-height:280px; }
+    .nav-links a{
+      width:100%;
+      padding:16px clamp(20px,5vw,56px);
+      border-bottom:1px solid var(--panel-line);
+    }
+    .nav-toggle{ display:flex; }
+    #navJoin{ display:none; }
+  }
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font-family:var(--eyebrow);
+    font-size:0.74rem;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:13px 26px;
+    border-radius:3px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:linear-gradient(180deg, var(--wanted-red-bright), var(--wanted-red));
+    color:var(--parchment);
+    box-shadow:0 8px 24px rgba(168,52,42,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+  }
+  .btn-primary:hover{ box-shadow:0 10px 30px rgba(168,52,42,0.5), inset 0 1px 0 rgba(255,255,255,0.2); transform:translateY(-1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--gold-bright);
+    border-color:var(--gold);
+  }
+  .btn-ghost:hover{ background:rgba(201,162,75,0.1); }
+
+  @media (max-width:480px){
+    .btn{ width:100%; justify-content:center; padding:14px 22px; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding-top:120px;
+    padding-bottom:80px;
+    position:relative;
+  }
+  .hero .wrap{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:920px){
+    .hero .wrap{grid-template-columns:1fr; text-align:left;}
+    .hero{padding-top:110px;}
+  }
+  @media (max-width:760px){
+    .hero{ min-height:auto; padding-top:96px; padding-bottom:56px; }
+    .hero .wrap{ gap:40px; }
+    .poster-wrap{ order:-1; }
+  }
+
+  .hero-eyebrow{margin-bottom:18px; display:flex; align-items:center; gap:12px;}
+  .hero-eyebrow .line{width:34px;height:1px;background:var(--foam);}
+
+  .hero h1{
+    font-size:clamp(2.4rem, 8vw, 4.6rem);
+    margin-bottom:22px;
+  }
+  .hero h1 .accent{ color:var(--wanted-red-bright); }
+
+  .hero p.lede{
+    font-size:1.05rem;
+    color:var(--parchment-dim);
+    max-width:46ch;
+    margin-bottom:34px;
+  }
+
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; margin-bottom:44px;}
+  @media (max-width:480px){
+    .hero-ctas{ flex-direction:column; gap:12px; }
+  }
+
+  .hero-stats{
+    display:flex;
+    gap:38px;
+    flex-wrap:wrap;
+  }
+  @media (max-width:480px){
+    .hero-stats{ gap:24px; justify-content:space-between; }
+  }
+  .hstat b{
+    display:block;
+    font-family:var(--display);
+    font-size:1.7rem;
+    color:var(--gold-bright);
+  }
+  .hstat span{
+    font-family:var(--eyebrow);
+    font-size:0.66rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--parchment-dim);
+  }
+
+  /* Bounty poster */
+  .poster-wrap{
+    display:flex;
+    justify-content:center;
+    perspective:1200px;
+  }
+  .poster{
+    width:min(360px, 100%);
+    background:
+      radial-gradient(circle at 15% 10%, rgba(0,0,0,0.18), transparent 40%),
+      radial-gradient(circle at 90% 85%, rgba(0,0,0,0.2), transparent 45%),
+      #E9DDB8;
+    color:var(--ink);
+    padding:26px 24px 30px;
+    position:relative;
+    box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,0.3);
+    transform:rotate(-2.5deg);
+    clip-path:polygon(2% 4%, 12% 0%, 30% 2%, 48% 0%, 65% 2%, 84% 0%, 98% 5%, 100% 20%, 98% 40%, 100% 58%, 97% 76%, 100% 92%, 90% 100%, 70% 98%, 52% 100%, 33% 97%, 15% 100%, 2% 94%, 5% 76%, 0% 55%, 4% 34%, 0% 16%);
+    animation:sway 4.5s ease-in-out infinite;
+    will-change:transform;
+  }
+  @keyframes sway{
+    0%,100%{ transform:rotate(-2.5deg); }
+    50%{ transform:rotate(-0.5deg) translateY(-4px); }
+  }
+  @media (prefers-reduced-motion: reduce){ .poster{animation:none;} }
+  @media (max-width:480px){
+    .poster{ padding:20px 18px 24px; }
+  }
+
+  .poster .poster-top{
+    text-align:center;
+    font-family:var(--eyebrow);
+    letter-spacing:0.3em;
+    font-size:0.72rem;
+    font-weight:700;
+    color:var(--wanted-red);
+    margin-bottom:10px;
+  }
+  .poster h2{
+    text-align:center;
+    color:var(--ink);
+    font-size:2.1rem;
+    margin-bottom:4px;
+    letter-spacing:0.01em;
+  }
+  .poster .sub{
+    text-align:center;
+    font-family:var(--eyebrow);
+    font-size:0.66rem;
+    letter-spacing:0.2em;
+    color:#5b4a2c;
+    margin-bottom:16px;
+  }
+  .poster-frame{
+    border:2px solid var(--ink);
+    padding:6px;
+    margin-bottom:16px;
+    overflow:hidden;
+  }
+  .poster-portrait{
+    height:170px;
+    background:
+      linear-gradient(180deg, rgba(27,20,11,0.08), rgba(27,20,11,0.25)),
+      repeating-linear-gradient(45deg, rgba(27,20,11,0.06) 0 2px, transparent 2px 10px);
+    border:1px dashed rgba(27,20,11,0.4);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .poster-portrait img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+  }
+  .poster-portrait svg{ width:64px; height:64px; opacity:0.75; }
+
+  .poster .bounty-label{
+    text-align:center;
+    font-family:var(--eyebrow);
+    font-size:0.72rem;
+    letter-spacing:0.2em;
+    color:#5b4a2c;
+    margin-bottom:2px;
+  }
+  .poster .bounty-amt{
+    text-align:center;
+    font-family:var(--display);
+    font-size:2.4rem;
+    color:var(--wanted-red);
+    letter-spacing:0.01em;
+  }
+  .poster .seal{
+    position:absolute;
+    bottom:-14px;
+    right:-10px;
+    width:74px;height:74px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--wanted-red-bright), var(--wanted-red) 70%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,0.4);
+    transform:rotate(-8deg);
+    border:2px solid rgba(0,0,0,0.25);
+  }
+  .seal span{
+    font-family:var(--eyebrow);
+    color:var(--parchment);
+    font-size:0.55rem;
+    text-align:center;
+    letter-spacing:0.06em;
+    font-weight:700;
+    line-height:1.15;
+  }
+
+  /* ---------- Section shell ---------- */
+  section{
+    position:relative;
+    padding:110px 0;
+  }
+  @media (max-width:760px){
+    section{ padding:72px 0; }
+  }
+  .section-head{
+    max-width:640px;
+    margin-bottom:56px;
+  }
+  @media (max-width:760px){
+    .section-head{ margin-bottom:36px; }
+  }
+  .section-head .eyebrow{ margin-bottom:14px; display:block; }
+  .section-head h2{ font-size:clamp(1.8rem, 6vw, 2.7rem); }
+  .section-head p{ color:var(--parchment-dim); margin-top:14px; max-width:56ch; }
+
+  .divider{
+    height:1px;
+    background:linear-gradient(90deg, transparent, var(--panel-line) 20%, var(--panel-line) 80%, transparent);
+  }
+
+  /* reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(18px); transition:opacity 0.45s ease, transform 0.45s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  @media (max-width:760px){
+    .reveal{ transform:translateY(10px); transition-duration:0.35s; }
+  }
+
+  /* ---------- Offer grid ---------- */
+  .offer-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--panel-line);
+    border:1px solid var(--panel-line);
+  }
+  @media (max-width:900px){ .offer-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:540px){ .offer-grid{grid-template-columns:1fr;} }
+
+  .offer-card{
+    background:var(--deep);
+    padding:32px 26px;
+    transition:background 0.2s ease;
+  }
+  @media (max-width:540px){
+    .offer-card{ padding:26px 22px; }
+  }
+  .offer-card:hover{ background:var(--panel); }
+  .offer-icon{
+    width:38px;height:38px;
+    margin-bottom:20px;
+    color:var(--foam);
+  }
+  .offer-card h3{
+    font-family:var(--eyebrow);
+    font-size:0.95rem;
+    letter-spacing:0.03em;
+    color:var(--parchment);
+    font-weight:700;
+    text-transform:none;
+    margin-bottom:10px;
+  }
+  .offer-card p{
+    font-size:0.9rem;
+    color:var(--parchment-dim);
+  }
+
+  /* ---------- Divisions ---------- */
+  .divisions{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  @media (max-width:860px){ .divisions{grid-template-columns:1fr;} }
+
+  .division{
+    position:relative;
+    background:var(--panel);
+    border:1px solid var(--panel-line);
+    padding:34px 28px 30px;
+    overflow:hidden;
+  }
+  @media (max-width:540px){
+    .division{ padding:26px 22px 24px; }
+  }
+  .division::before{
+    content:'';
+    position:absolute;
+    left:0; bottom:0; right:0;
+    height:var(--fill, 40%);
+    background:linear-gradient(180deg, rgba(89,179,164,0.14), rgba(89,179,164,0.02));
+    z-index:0;
+    transition:height 0.6s ease;
+  }
+  .division > *{ position:relative; z-index:1; }
+  .division .rank{
+    font-family:var(--eyebrow);
+    font-size:0.66rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--foam);
+    margin-bottom:14px;
+  }
+  .division h3{
+    font-size:1.6rem;
+    color:var(--gold-bright);
+    margin-bottom:6px;
+  }
+  .division .bounty{
+    font-family:var(--display);
+    font-size:1.5rem;
+    color:var(--parchment);
+    margin-bottom:18px;
+  }
+  .division p{
+    color:var(--parchment-dim);
+    font-size:0.9rem;
+  }
+  .division.main{ border-color:rgba(201,162,75,0.4); }
+  .division.main::before{ background:linear-gradient(180deg, rgba(201,162,75,0.18), rgba(201,162,75,0.02)); }
+  .division.main .rank{ color:var(--gold-bright); }
+
+  /* ---------- Manifest / requirements ---------- */
+  .manifest-layout{
+    display:grid;
+    grid-template-columns:0.9fr 1.1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:900px){ .manifest-layout{grid-template-columns:1fr; gap:40px;} }
+
+  .manifest-list{ display:flex; flex-direction:column; }
+  .manifest-item{
+    display:flex;
+    gap:20px;
+    padding:22px 0;
+    border-bottom:1px solid var(--panel-line);
+  }
+  @media (max-width:540px){
+    .manifest-item{ padding:16px 0; gap:14px; }
+  }
+  .manifest-item:first-child{ border-top:1px solid var(--panel-line); }
+  .manifest-num{
+    font-family:var(--eyebrow);
+    color:var(--gold);
+    font-size:0.8rem;
+    letter-spacing:0.05em;
+    min-width:34px;
+  }
+  .manifest-item h4{
+    font-family:var(--eyebrow);
+    font-size:0.95rem;
+    letter-spacing:0.02em;
+    color:var(--parchment);
+    margin-bottom:6px;
+  }
+  .manifest-item p{ color:var(--parchment-dim); font-size:0.88rem; }
+
+  .captain-card{
+    background:var(--panel);
+    border:1px solid var(--panel-line);
+    padding:36px 32px;
+    position:sticky;
+    top:120px;
+  }
+  @media (max-width:900px){
+    .captain-card{ position:static; padding:30px 26px; }
+  }
+  .captain-card .eyebrow{ display:block; margin-bottom:16px; }
+  .captain-flag{
+    width:52px;height:52px;
+    margin-bottom:20px;
+    color:var(--wanted-red-bright);
+  }
+  .captain-card h3{ font-size:1.7rem; margin-bottom:12px; }
+  .captain-card p{ color:var(--parchment-dim); font-size:0.92rem; margin-bottom:22px;}
+  .captain-tag{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-family:var(--eyebrow);
+    font-size:0.72rem;
+    letter-spacing:0.1em;
+    color:var(--foam);
+    border:1px solid var(--foam-dim);
+    padding:8px 14px;
+    border-radius:3px;
+  }
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{
+    text-align:center;
+    padding:130px 0 150px;
+    background:
+      radial-gradient(ellipse 60% 60% at 50% 100%, rgba(168,52,42,0.14), transparent 70%),
+      var(--abyss);
+  }
+  @media (max-width:760px){
+    .final-cta{ padding:88px 0 100px; }
+  }
+  .final-cta .eyebrow{ display:block; margin-bottom:18px; }
+  .final-cta h2{
+    font-size:clamp(2rem, 8vw, 3.6rem);
+    max-width:16ch;
+    margin:0 auto 22px;
+  }
+  .final-cta p{
+    color:var(--parchment-dim);
+    max-width:48ch;
+    margin:0 auto 40px;
+  }
+
+  footer{
+    padding:36px 0 44px;
+    border-top:1px solid var(--panel-line);
+    background:var(--abyss);
+  }
+  footer .wrap{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  @media (max-width:480px){
+    footer .wrap{ flex-direction:column; text-align:center; }
+  }
+  footer .foot-brand{
+    font-family:var(--display);
+    color:var(--gold-bright);
+    font-size:1.1rem;
+  }
+  footer .foot-note{
+    font-family:var(--eyebrow);
+    font-size:0.66rem;
+    letter-spacing:0.1em;
+    color:var(--parchment-dim);
+    text-transform:uppercase;
+  }
+
+  ::selection{ background:var(--wanted-red); color:var(--parchment); }
+
+  :focus-visible{
+    outline:2px solid var(--foam);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="ocean-bg"></div>
+<div class="grain"></div>
+<div id="bubbles"></div>
+
+<div class="fathom-gauge" aria-hidden="true">
+  <div class="fathom-track">
+    <div class="fathom-fill" id="fathomFill"></div>
+    <div class="fathom-marker" id="fathomMarker"></div>
+  </div>
+  <div class="fathom-label" id="fathomLabel">0 FATHOMS</div>
+</div>
+
+<header id="siteHeader">
+  <nav>
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 3L19 12L28 12L21 18L23.5 27L16 21.5L8.5 27L11 18L4 12L13 12L16 3Z" fill="#EFCB7E"/>
+      </svg>
+      The Last Hope
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#offer">Crew Perks</a>
+      <a href="#divisions">Divisions</a>
+      <a href="#manifest">Recruitment</a>
+      <a href="#join">Captain</a>
+    </div>
+    <a href="#" class="btn btn-primary" id="navJoin">Join the Crew</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="hero-eyebrow"><span class="line"></span><span class="eyebrow">A Roblox crew with big energy</span></div>
+        <h1>Set sail with<br><span class="accent">The Last Hope</span></h1>
+        <p class="lede">Led by Captain Fewasd47, The Last Hope is all about fun Roblox adventures beyond Blox Fruits — from trending games and community events to exciting activities that keep the crew entertained every day.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary" id="heroJoin">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.106c.36.699.772 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.955 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>
+            Join the Discord
+          </a>
+          <a href="#offer" class="btn btn-ghost">See What We Offer</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><b id="statBounty">900M+</b><span>Crew Bounty</span></div>
+          <div class="hstat"><b>3</b><span>Crew Divisions</span></div>
+          <div class="hstat"><b>24/7</b><span>Active Staff</span></div>
+        </div>
+      </div>
+
+      <div class="poster-wrap">
+        <div class="poster">
+          <div class="poster-top">☠ Dead or Alive ☠</div>
+          <h2>The Last Hope</h2>
+          <div class="sub">Wanted for excellence in raiding</div>
+          <div class="poster-frame">
+            <div class="poster-portrait">
+              <img src="herolol.gif" alt="The Last Hope crew mascot" loading="eager" decoding="async"
+                   onerror="this.remove(); document.getElementById('portraitFallback').style.display='flex';">
+              <svg id="portraitFallback" viewBox="0 0 64 64" fill="currentColor" style="display:none;"><path d="M32 4C18 4 9 15 9 27c0 9 5 15 9 18l-2 11 10-6c2 .5 4 1 6 1s4-.5 6-1l10 6-2-11c4-3 9-9 9-18 0-12-9-23-23-23zM20 30a4 4 0 118 0 4 4 0 01-8 0zm16 0a4 4 0 118 0 4 4 0 01-8 0zM24 40s4 3 8 3 8-3 8-3" stroke="currentColor" stroke-width="1.5" fill="none"/></svg>
+            </div>
+          </div>
+          <div class="bounty-label">Bounty</div>
+          <div class="bounty-amt" id="posterBounty">₿ 900,000,000</div>
+          <div class="seal"><span>LAST<br>HOPE</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="offer">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">The Ship's Log</span>
+        <h2>What we offer the crew</h2>
+        <p>Everything a pirate needs to climb the ranks, without the drama of a dead server.</p>
+      </div>
+
+      <div class="offer-grid reveal">
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3v18M5 8c1.5 2 3.5 2 5 0s3.5-2 5 0 3.5 2 5 0M4 21h16"/></svg>
+          <h3>900M+ Bounty Crew</h3>
+          <p>Join a crew with real presence and good energy, led by Captain Fewasd47 and built around shared Roblox fun.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2c3 3 5 6 5 9a5 5 0 01-10 0c0-3 2-6 5-9z"/><path d="M12 22c2-1 3-2.5 3-4.5"/></svg>
+          <h3>Fun Roblox Events</h3>
+          <p>We host exciting community events, activities, and moments that keep the crew engaged and entertained.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 7l6 6M20 7l-6 6M4 17l6-6M20 17l-6-6"/><circle cx="12" cy="12" r="9"/></svg>
+          <h3>Trending Games & Activities</h3>
+          <p>We jump into popular Roblox games, explore what's trending, and keep the fun going with fresh activities.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg>
+          <h3>Community Hangouts</h3>
+          <p>Chill moments, group activities, and good vibes that make the crew feel like a real community.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l2.5 5 5.5.8-4 4 1 5.5L12 15l-5 2.3 1-5.5-4-4 5.5-.8z"/></svg>
+          <h3>Nitro Booster Perks</h3>
+          <p>Boosters get exclusive roles, priority giveaways, and first access to every drop.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 12a4 4 0 118 0 4 4 0 01-8 0z"/><path d="M4 20c0-3 3.5-5 8-5s8 2 8 5"/></svg>
+          <h3>Chill & Active Community</h3>
+          <p>A server that's actually alive — good chat, good people, zero dead air.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+          <h3>Experienced Staff</h3>
+          <p>Friendly, active moderators who help run events, support the crew, and keep everything moving smoothly.</p>
+        </div>
+        <div class="offer-card">
+          <svg class="offer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 21V5l14 2-14 8"/><path d="M4 21h16"/></svg>
+          <h3>Big Energy, More Games</h3>
+          <p>We keep things exciting with events, trending Roblox games, and fun activities beyond Blox Fruits.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="divisions">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Crew Divisions</span>
+        <h2>Find your rank in the crew</h2>
+        <p>Three divisions, one crew. Climb the bounty ladder as you grind, and work your way toward Main Crew.</p>
+      </div>
+
+      <div class="divisions reveal">
+        <div class="division" style="--fill:22%">
+          <div class="rank">Division 2</div>
+          <h3>The Recruits</h3>
+          <div class="bounty">200M+ Bounty</div>
+          <p>Where every pirate starts. Prove yourself, stack your bounty, and earn your way up.</p>
+        </div>
+        <div class="division" style="--fill:55%">
+          <div class="rank">Division 1</div>
+          <h3>The Veterans</h3>
+          <div class="bounty">700M+ Bounty</div>
+          <p>Seasoned crew members who've put in the grind and hold real weight in raids and events.</p>
+        </div>
+        <div class="division main" style="--fill:92%">
+          <div class="rank">Main Crew</div>
+          <h3>The Legends</h3>
+          <div class="bounty">900M+ Bounty</div>
+          <p>The strongest of the strong. The ones closest to the Pirate King title itself.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="divider"></div></div>
+
+  <section id="manifest">
+    <div class="wrap manifest-layout">
+      <div>
+        <div class="section-head reveal" style="margin-bottom:36px;">
+          <span class="eyebrow">Crew Manifest</span>
+          <h2>Who we're recruiting</h2>
+        </div>
+        <div class="manifest-list reveal">
+          <div class="manifest-item">
+            <div class="manifest-num">01</div>
+            <div><h4>30M+ Bounty Players</h4><p>Skilled pirates ready to strengthen the crew's standing.</p></div>
+          </div>
+          <div class="manifest-item">
+            <div class="manifest-num">02</div>
+            <div><h4>Active Chatters</h4><p>People who keep the community alive, not just lurk in the server.</p></div>
+          </div>
+          <div class="manifest-item">
+            <div class="manifest-num">03</div>
+            <div><h4>More Staff</h4><p>Help us manage, moderate, and grow the crew.</p></div>
+          </div>
+          <div class="manifest-item">
+            <div class="manifest-num">04</div>
+            <div><h4>Loyal Members & Boosters</h4><p>Support the crew and earn real perks in return.</p></div>
+          </div>
+          <div class="manifest-item">
+            <div class="manifest-num">05</div>
+            <div><h4>Contributors</h4><p>Anyone who wants to help the crew thrive and expand.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="captain-card reveal" id="join">
+        <span class="eyebrow">Led By</span>
+        <svg class="captain-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 3v18"/><path d="M4 4h13l-3 4 3 4H4"/></svg>
+        <h3>Fewasd47</h3>
+        <p>Every legendary crew needs someone steering the ship. Captain Fewasd47 and the staff team are active daily, running events, hosting fun activities, and keeping the crew involved in all kinds of Roblox experiences beyond Blox Fruits.</p>
+        <a href="http://www.youtube.com/@Fewasd47" class="captain-tag" target="_blank" rel="noopener noreferrer">⚓ Follow Captain Fewasd47 on YouTube</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="final-cta">
+    <div class="wrap">
+      <span class="eyebrow">The Legacy Awaits</span>
+      <h2>Your bounty starts the moment you join</h2>
+      <p>Become part of a crew that's already 900M+ strong. Chill community, real perks, and a shot at the throne.</p>
+      <a href="#" class="btn btn-primary" id="ctaJoin">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.291a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.892.076.076 0 0 0-.04.106c.36.699.772 1.364 1.225 1.994a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.055c.5-5.177-.838-9.674-3.549-13.66a.06.06 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.955 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.086-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.332-.946 2.418-2.157 2.418z"/></svg>
+        Join The Last Hope
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand">The Last Hope</div>
+    <div class="foot-note">Unofficial fan community · Not affiliated with Roblox Corporation</div>
+  </div>
+</footer>
+
+<script>
+  // Replace this with your real Discord invite link
+  const DISCORD_INVITE = "https://discord.gg/the-last-hope-1095150132070191256";
+  document.querySelectorAll('#navJoin, #heroJoin, #ctaJoin').forEach(el => el.setAttribute('href', DISCORD_INVITE));
+
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', isOpen);
+    navToggle.setAttribute('aria-expanded', isOpen);
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // Header scroll state (throttled via rAF for smoother scroll perf)
+  const header = document.getElementById('siteHeader');
+  let ticking = false;
+  function onScroll(){
+    if(!ticking){
+      requestAnimationFrame(() => {
+        header.classList.toggle('scrolled', window.scrollY > 20);
+        updateFathom();
+        ticking = false;
+      });
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // Fathom gauge
+  const fill = document.getElementById('fathomFill');
+  const marker = document.getElementById('fathomMarker');
+  const label = document.getElementById('fathomLabel');
+  function updateFathom(){
+    if(!fill) return;
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = scrollable > 0 ? Math.min(1, window.scrollY / scrollable) : 0;
+    fill.style.height = (pct*100) + '%';
+    marker.style.top = (pct*100) + '%';
+    label.textContent = Math.round(pct * 900) + ' FATHOMS';
+  }
+  updateFathom();
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:0.15, rootMargin:'0px 0px -40px 0px'});
+  reveals.forEach(el => io.observe(el));
+
+  // Ambient bubbles — lighter footprint, fewer + smaller on mobile for perf
+  const bubbleField = document.getElementById('bubbles');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth < 700;
+  if(!prefersReduced){
+    const count = isMobile ? 6 : 16;
+    const frag = document.createDocumentFragment();
+    for(let i=0;i<count;i++){
+      const b = document.createElement('div');
+      b.className = 'bubble';
+      const size = 4 + Math.random()*12;
+      b.style.width = size+'px';
+      b.style.height = size+'px';
+      b.style.left = Math.random()*100+'vw';
+      const duration = 7 + Math.random()*9; // faster rise than before
+      b.style.animationDuration = duration+'s';
+      b.style.animationDelay = (Math.random()*duration)+'s';
+      frag.appendChild(b);
+    }
+    bubbleField.appendChild(frag);
+  }
+</script>
+
+</body>
+</html>
